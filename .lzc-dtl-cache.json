@@ -1,0 +1,30 @@
+{
+  "name": "Traggo",
+  "package": "xyz.mxue.traggo",
+  "description": "Traggo 是一款基于标签的时间跟踪工具。Traggo 中没有任务，只有标记的时间跨度。借助标签，Traggo 尝试尽可能地实现可定制性，例如，如果您从事不同的项目，则可以添加项目标签。",
+  "homepage": "https://github.com/traggo/server",
+  "author": "traggo",
+  "app_features": [],
+  "subdomain": "traggo",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "traggo_3030_3030": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_traggo_server_0.6.1": {
+    "originalImage": "traggo/server:0.6.1",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/traggo/server:29b7d2517ff02b26",
+    "timestamp": "2025-03-09T00:30:56.133Z"
+  },
+  "traggo_volume_/opt/traggo/data_action": "emptyDir",
+  "traggo_volume_/opt/traggo/data_location": "app_data"
+}

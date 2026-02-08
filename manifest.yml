@@ -1,0 +1,26 @@
+lzc-sdk-version: "0.1"
+name: Traggo
+package: xyz.mxue.traggo
+version: 0.0.1
+description: Traggo 是一款基于标签的时间跟踪工具。Traggo 中没有任务，只有标记的时间跨度。借助标签，Traggo
+  尝试尽可能地实现可定制性，例如，如果您从事不同的项目，则可以添加项目标签。
+homepage: https://github.com/traggo/server
+author: traggo
+application:
+  subdomain: traggo
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://traggo.xyz.mxue.traggo.lzcapp:3030/
+services:
+  traggo:
+    image: registry.lazycat.cloud/mxuexxmy/traggo/server:29b7d2517ff02b26
+    environment:
+      - TRAGGO_DEFAULT_USER_NAME=admin
+      - TRAGGO_DEFAULT_USER_PASS=admin
+      - TRAGGO_LOG_LEVEL=debug
+    binds:
+      - /lzcapp/var/data:/opt/traggo/data
